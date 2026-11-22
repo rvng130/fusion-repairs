@@ -59,3 +59,9 @@ export const IconMail = ({ size }: P) => (
     <path d="m3.5 6 8.5 7 8.5-7" />
   </svg>
 )
+
+export const IconStar = ({ size, filled = true }: P & { filled?: boolean }) => (
+  <svg {...base(size)} fill={filled ? 'currentColor' : 'none'}>
+    <path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9Z" />
+  </svg>
+)

@@ -18,6 +18,8 @@ export type Service = {
   description: string
   /** Optional short list of what's included, shown under the description */
   includes?: string[]
+  /** Spanish version (shown when the site is switched to Español). Anything left out falls back to English. */
+  es?: { name?: string; description?: string; includes?: string[]; priceNote?: string; message?: string }
   /** Number in dollars, or null to show "Request a quote" */
   price: number | null
   /** Optional small note shown next to the price, e.g. "local house call" */
@@ -74,9 +76,10 @@ export const site = {
   serviceArea: ['Norwalk', 'Stamford'] as const,
   /** Shown wherever the site describes where you work, e.g. "Serving the Fairfield County area" */
   serviceAreaText: 'the Fairfield County area',
+  serviceAreaTextEs: 'el área del condado de Fairfield',
   state: 'CT',
 
-  /** Show "Se habla español" and the Spanish text button */
+  /** Show "Se habla español" and the EN | ES language switch */
   spanish: true,
 
   /** Your bio copy */
@@ -85,6 +88,27 @@ export const site = {
     intro: 'We specialize in computer repair, troubleshooting, upgrades, and custom PC builds.',
     tagline: ['Reliable Service.', 'Affordable Solutions.', 'Technology Made Simple.'],
     closing: 'Message us today for questions, service inquiries, or a quote!',
+    es: {
+      headline: 'Tu solución local para todo lo relacionado con la tecnología.',
+      intro:
+        'Nos especializamos en reparación de computadoras, diagnóstico de fallas, mejoras de hardware y computadoras personalizadas.',
+      tagline: ['Servicio confiable.', 'Soluciones accesibles.', 'Tecnología simplificada.'],
+      closing: '¡Escríbenos hoy para preguntas, consultas de servicio o una cotización!',
+    },
+  },
+
+  /**
+   * GOOGLE REVIEWS
+   * writeUrl: your "leave a review" link from Google Business Profile.
+   * readUrl:  your Google Business Profile link (where people read reviews).
+   * featured: optionally paste a few real reviews from Google here to show them on the site, e.g.
+   *   { name: 'Maria G.', rating: 5, text: 'Fixed my laptop in a day!' }
+   * Only use real reviews, copied word for word.
+   */
+  reviews: {
+    writeUrl: 'https://g.page/r/CXFQnjK-1VagEAI/review',
+    readUrl: 'https://g.page/r/CXFQnjK-1VagEAI',
+    featured: [] as { name: string; rating: number; text: string }[],
   },
 
   /**
@@ -112,6 +136,7 @@ export const site = {
       src: '/photos/opening-pc.mp4',
       poster: '/photos/opening-pc-poster.jpg',
       label: 'Video: opening up a PC on the bench',
+      labelEs: 'Video: abriendo una computadora en el taller',
     },
   },
 
@@ -120,6 +145,7 @@ export const site = {
     default: 'Repair request',
     spanish: 'Solicitud de reparación',
     buyback: 'Selling a device',
+    buybackSpanish: 'Venta de un dispositivo',
   },
 
   /**
@@ -142,6 +168,8 @@ export const site = {
       'Hola Fusion Repairs, me gustaría ayuda con mi [dispositivo/modelo]. El problema es [descripción breve]. Estoy en [ciudad].',
     buyback:
       "Hi Fusion Repairs, I have a [device/model] I'd like to sell. Condition: [condition]. I've attached a few photos.",
+    buybackSpanish:
+      'Hola Fusion Repairs, tengo un [dispositivo/modelo] que me gustaría vender. Estado: [estado]. Adjunto algunas fotos.',
   },
 
   payments: ['Cash', 'Venmo', 'Zelle'],
@@ -163,6 +191,18 @@ export const site = {
       price: null,
       message:
         "Hi Fusion Repairs, I need help with my [PC/laptop model]. The issue is [short description]. I'm in [town].",
+      es: {
+        name: 'Reparación y diagnóstico de computadoras',
+        description: '¿Tu computadora o laptop está fallando? Cuéntanos qué pasa y encontramos la causa para repararla.',
+        includes: [
+          'Diagnóstico de hardware',
+          'No enciende / no arranca',
+          'Eliminación de virus y malware',
+          'Instalación de Windows y soporte de software',
+        ],
+        message:
+          'Hola Fusion Repairs, necesito ayuda con mi [modelo de PC/laptop]. El problema es [descripción breve]. Estoy en [ciudad].',
+      },
       visible: true,
     },
     {
@@ -174,6 +214,14 @@ export const site = {
       price: null,
       message:
         "Hi Fusion Repairs, I'd like remote help with my Windows [PC/laptop]. The issue is [short description]. Good times to connect: [days/times].",
+      es: {
+        name: 'Ayuda remota con Quick Assist',
+        description:
+          'Arreglos rápidos sin salir de casa. Nos conectamos a tu PC con Windows usando Quick Assist, la herramienta integrada de Microsoft, y la reparamos mientras miras. Tú inicias la sesión; nunca te llamaremos primero para pedirte que nos conectes.',
+        includes: ['Software, configuración y computadoras lentas', 'Ayuda con configuración y preguntas'],
+        message:
+          'Hola Fusion Repairs, me gustaría ayuda remota con mi [PC/laptop] con Windows. El problema es [descripción breve]. Buenos horarios para conectarnos: [días/horas].',
+      },
       visible: true,
     },
     {
@@ -184,6 +232,13 @@ export const site = {
       price: null,
       message:
         "Hi Fusion Repairs, I'm interested in [an upgrade/a custom PC build]. Budget: [budget]. I'll mainly use it for [gaming/work/streaming]. I'm in [town].",
+      es: {
+        name: 'Mejoras y computadoras personalizadas',
+        description: 'Mejora la que tienes o arma una nueva. Dinos tu presupuesto y para qué la vas a usar.',
+        includes: ['Mejoras de RAM, SSD y tarjeta gráfica', 'Selección de piezas según tu presupuesto', 'Armado de PC personalizada'],
+        message:
+          'Hola Fusion Repairs, me interesa [una mejora/una PC personalizada]. Presupuesto: [presupuesto]. La usaré principalmente para [juegos/trabajo/streaming]. Estoy en [ciudad].',
+      },
       visible: true,
     },
     {
@@ -194,6 +249,13 @@ export const site = {
       price: null,
       message:
         "Hi Fusion Repairs, I'd like help with my [phone model]. I need [data transfer/troubleshooting]: [short description]. I'm in [town].",
+      es: {
+        name: 'Ayuda con teléfonos',
+        description: '¿Teléfono nuevo o uno que está fallando? Te ayudamos.',
+        includes: ['Transferencia de datos a un teléfono nuevo (fotos, contactos, mensajes)', 'Diagnóstico de problemas del teléfono'],
+        message:
+          'Hola Fusion Repairs, me gustaría ayuda con mi [modelo de teléfono]. Necesito [transferencia de datos/diagnóstico]: [descripción breve]. Estoy en [ciudad].',
+      },
       visible: true,
     },
     {
@@ -203,6 +265,12 @@ export const site = {
       price: 50,
       message:
         "Hi Fusion Repairs, I'd like to book a ${price} console cleaning for my [PS5/Xbox model]. I'm in [town].",
+      es: {
+        name: 'Limpieza de PS5 y Xbox',
+        description: 'El polvo hace que las consolas se calienten y hagan ruido. La abrimos y la limpiamos por dentro.',
+        message:
+          'Hola Fusion Repairs, me gustaría reservar una limpieza de consola de ${price} para mi [modelo de PS5/Xbox]. Estoy en [ciudad].',
+      },
       visible: true,
     },
 

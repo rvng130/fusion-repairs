@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { RouterProvider, useRouter } from './lib/router'
+import { LangProvider } from './lib/i18n'
 import { Layout } from './components/Layout'
 import { PreviewProvider } from './components/TextButton'
 import { Home } from './pages/Home'
@@ -40,11 +41,13 @@ function Routes() {
 export default function App() {
   return (
     <RouterProvider>
+      <LangProvider>
       <PreviewProvider>
         <Layout>
           <Routes />
         </Layout>
       </PreviewProvider>
+      </LangProvider>
     </RouterProvider>
   )
 }

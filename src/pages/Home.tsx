@@ -1,29 +1,51 @@
 import { site } from '../site.config'
-import { areaText, featuredService, formatPrice, serviceMessage, serviceSubject, visibleServices } from '../lib/sms'
+import {
+  bio,
+  buybackDraft,
+  featuredService,
+  formatPrice,
+  serviceMessage,
+  serviceSubject,
+  svc,
+  visibleServices,
+} from '../lib/sms'
+import { useLang } from '../lib/i18n'
 import { Link } from '../lib/router'
 import { TextButton } from '../components/TextButton'
 import { PhotoSlot, shownPhotos } from '../components/PhotoSlot'
 import { IconArrow } from '../components/icons'
 import { YouTubeSection } from '../components/YouTube'
-import { BookingNotes, Steps, TeamGrid, BenchGallery, usePageTitle } from './shared'
+import { ReviewsSection } from '../components/Reviews'
+import { BookingNotes, ServingLine, Steps, TeamGrid, BenchGallery, usePageTitle } from './shared'
 
 export function Home() {
-  usePageTitle(`${site.name} | PC repair & tech support in Fairfield County, ${site.state}`)
+  const { lang, t } = useLang()
+  usePageTitle(
+    t(
+      `${site.name} | PC repair & tech support in Fairfield County, ${site.state}`,
+      `${site.name} | Reparación de computadoras y soporte técnico en el condado de Fairfield, ${site.state}`,
+    ),
+  )
+  const b = bio(lang)
   const offer = featuredService
   const builds = shownPhotos(site.photos.builds)
   const bench = shownPhotos(site.photos.bench)
+  const buildService = visibleServices.find((s) => s.id === 'upgrades-builds')
+  const sell = buybackDraft(lang)
   return (
     <>
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Serving {areaText}</p>
-            <h1>{site.bio.headline}</h1>
-            <p className="lede">{site.bio.intro}</p>
+            <p className="eyebrow">
+              <ServingLine />
+            </p>
+            <h1>{b.headline}</h1>
+            <p className="lede">{b.intro}</p>
             <div className="cta-row">
-              <TextButton message={site.messages.default} className="btn-lg" />
+              <TextButton className="btn-lg" />
               <Link to="/services" className="text-link">
-                See Services &amp; Pricing <IconArrow size={18} />
+                {t('See Services & Pricing', 'Ver servicios y precios')} <IconArrow size={18} />
               </Link>
             </div>
             <BookingNotes />
@@ -32,10 +54,10 @@ export function Home() {
         </div>
       </section>
 
-      <section className="tagline" aria-label="What we stand for">
+      <section className="tagline" aria-label={t('What we stand for', 'Lo que nos define')}>
         <div className="wrap tagline-row">
-          {site.bio.tagline.map((t) => (
-            <p key={t}>{t}</p>
+          {b.tagline.map((line) => (
+            <p key={line}>{line}</p>
           ))}
         </div>
       </section>
@@ -43,18 +65,23 @@ export function Home() {
       <section className="section" aria-labelledby="svc-title">
         <div className="wrap split">
           <div className="split-head">
-            <h2 id="svc-title">Our services</h2>
-            <p className="muted">Email us the model and the problem. We'll quote it before any work starts.</p>
+            <h2 id="svc-title">{t('Our services', 'Nuestros servicios')}</h2>
+            <p className="muted">
+              {t(
+                "Email us the model and the problem. We'll quote it before any work starts.",
+                'Envíanos el modelo y el problema. Te damos el precio antes de empezar cualquier trabajo.',
+              )}
+            </p>
             <Link to="/services" className="text-link">
-              Services &amp; Pricing <IconArrow size={18} />
+              {t('Services & Pricing', 'Servicios y precios')} <IconArrow size={18} />
             </Link>
           </div>
           <ul className="price-list">
             {visibleServices.map((s) => (
               <li key={s.id}>
                 <Link to={`/services#${s.id}`}>
-                  <span>{s.name}</span>
-                  <span className={s.price === null ? 'quote' : 'price'}>{formatPrice(s)}</span>
+                  <span>{svc(s, lang).name}</span>
+                  <span className={s.price === null ? 'quote' : 'price'}>{formatPrice(s, lang)}</span>
                 </Link>
               </li>
             ))}
@@ -66,13 +93,17 @@ export function Home() {
         <section className="section flush" aria-labelledby="offer-title">
           <div className="wrap">
             <div className="offer">
-              <p className="offer-price">{formatPrice(offer)}</p>
+              <p className="offer-price">{formatPrice(offer, lang)}</p>
               <div>
-                <h2 id="offer-title">{offer.name}</h2>
-                <p className="muted">{offer.description}</p>
+                <h2 id="offer-title">{svc(offer, lang).name}</h2>
+                <p className="muted">{svc(offer, lang).description}</p>
                 <div className="cta-row">
-                  <TextButton message={serviceMessage(offer)} subject={serviceSubject(offer)} ariaLabel={`Email us to book ${offer.name}`}>
-                    Book a cleaning
+                  <TextButton
+                    message={serviceMessage(offer, lang)}
+                    subject={serviceSubject(offer, lang)}
+                    ariaLabel={t(`Email us to book ${offer.name}`, `Escríbenos para reservar: ${svc(offer, lang).name}`)}
+                  >
+                    {t('Book a cleaning', 'Reservar limpieza')}
                   </TextButton>
                 </div>
               </div>
@@ -85,13 +116,13 @@ export function Home() {
         <section className="section" aria-labelledby="builds-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="builds-title">PCs we've built</h2>
+              <h2 id="builds-title">{t("PCs we've built", 'Computadoras que hemos armado')}</h2>
               <TextButton
-                message={visibleServices.find((s) => s.id === 'upgrades-builds')?.message ?? site.messages.default}
-                subject="Custom PC build"
+                message={buildService ? serviceMessage(buildService, lang) : undefined}
+                subject={t('Custom PC build', 'PC personalizada')}
                 variant="secondary"
               >
-                Ask about a build
+                {t('Ask about a build', 'Pregunta por una PC personalizada')}
               </TextButton>
             </div>
             <div className="gallery">
@@ -108,9 +139,9 @@ export function Home() {
       <section className="section" aria-labelledby="how-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="how-title">How booking works</h2>
+            <h2 id="how-title">{t('How booking works', 'Cómo reservar')}</h2>
             <Link to="/how-it-works" className="text-link">
-              The details <IconArrow size={18} />
+              {t('The details', 'Ver detalles')} <IconArrow size={18} />
             </Link>
           </div>
           <Steps />
@@ -120,9 +151,9 @@ export function Home() {
       <section className="section" aria-labelledby="team-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="team-title">Who you'll be working with</h2>
+            <h2 id="team-title">{t("Who you'll be working with", 'Con quién vas a trabajar')}</h2>
             <Link to="/about" className="text-link">
-              About us <IconArrow size={18} />
+              {t('About us', 'Sobre nosotros')} <IconArrow size={18} />
             </Link>
           </div>
           <TeamGrid />
@@ -133,25 +164,34 @@ export function Home() {
         <section className="section" aria-labelledby="bench-title">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="bench-title">On the bench</h2>
+              <h2 id="bench-title">{t('On the bench', 'En el taller')}</h2>
             </div>
             <BenchGallery />
           </div>
         </section>
       )}
 
+      <ReviewsSection />
+
       <section className="section" aria-labelledby="sell-title">
         <div className="wrap">
           <div className="sell">
             <div>
-              <h2 id="sell-title">Sell your electronics</h2>
+              <h2 id="sell-title">{t('Sell your electronics', 'Vende tus dispositivos electrónicos')}</h2>
               <p className="muted">
-                Have a console, PC, phone, or other device you don't use anymore? Email us the model, its condition, and
-                a few photos. We'll take a look and make an offer if we're interested.
+                {t(
+                  "Have a console, PC, phone, or other device you don't use anymore? Email us the model, its condition, and a few photos. We'll take a look and make an offer if we're interested.",
+                  '¿Tienes una consola, computadora, teléfono u otro dispositivo que ya no usas? Envíanos el modelo, su estado y algunas fotos. Lo revisamos y te hacemos una oferta si nos interesa.',
+                )}
               </p>
             </div>
-            <TextButton message={site.messages.buyback} subject={site.subjects.buyback} variant="secondary" ariaLabel="Email us about selling a device">
-              Email us about a device
+            <TextButton
+              message={sell.message}
+              subject={sell.subject}
+              variant="secondary"
+              ariaLabel={t('Email us about selling a device', 'Escríbenos sobre la venta de un dispositivo')}
+            >
+              {t('Email us about a device', 'Escríbenos sobre un dispositivo')}
             </TextButton>
           </div>
         </div>
@@ -159,9 +199,9 @@ export function Home() {
 
       <section className="section final-cta">
         <div className="wrap">
-          <h2>{site.bio.closing}</h2>
+          <h2>{b.closing}</h2>
           <div className="cta-row center">
-            <TextButton message={site.messages.default} className="btn-lg" />
+            <TextButton className="btn-lg" />
           </div>
           <BookingNotes center />
         </div>

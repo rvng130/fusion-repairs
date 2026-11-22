@@ -1,4 +1,5 @@
 import { site, type Service, type Promo } from '../site.config'
+import type { Lang } from './i18n'
 
 /** Digits-only E.164 for a US number, or null if missing/invalid. */
 export function normalizePhone(raw: string): string | null {
@@ -41,16 +42,55 @@ export function mailtoHref(subject: string, body: string): string | null {
   return `mailto:${site.email.trim()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-export function serviceSubject(s: Service): string {
-  return s.price === null ? `Quote request: ${s.name}` : `Booking: ${s.name}`
+/** Service text in the chosen language (falls back to English for anything not translated). */
+export function svc(s: Service, lang: Lang = 'en') {
+  const es = lang === 'es' ? s.es : undefined
+  return {
+    name: es?.name ?? s.name,
+    description: es?.description ?? s.description,
+    includes: es?.includes ?? s.includes,
+    priceNote: es?.priceNote ?? s.priceNote,
+  }
 }
 
-export function formatPrice(s: Pick<Service, 'price'>): string {
-  return s.price === null ? 'Request a quote' : `$${s.price}`
+export function serviceSubject(s: Service, lang: Lang = 'en'): string {
+  const name = svc(s, lang).name
+  if (lang === 'es') return s.price === null ? `Cotización: ${name}` : `Reserva: ${name}`
+  return s.price === null ? `Quote request: ${name}` : `Booking: ${name}`
 }
 
-export function serviceMessage(s: Service): string {
-  return s.message.replaceAll('{price}', String(s.price ?? ''))
+export function formatPrice(s: Pick<Service, 'price'>, lang: Lang = 'en'): string {
+  if (s.price === null) return lang === 'es' ? 'Pide una cotización' : 'Request a quote'
+  return `$${s.price}`
+}
+
+export function serviceMessage(s: Service, lang: Lang = 'en'): string {
+  const m = (lang === 'es' && s.es?.message) || s.message
+  return m.replaceAll('{price}', String(s.price ?? ''))
+}
+
+/** Main "book" email draft in the chosen language. */
+export function bookDraft(lang: Lang = 'en') {
+  return lang === 'es'
+    ? { message: site.messages.spanish, subject: site.subjects.spanish }
+    : { message: site.messages.default, subject: site.subjects.default }
+}
+
+/** "Sell a device" email draft in the chosen language. */
+export function buybackDraft(lang: Lang = 'en') {
+  return lang === 'es'
+    ? { message: site.messages.buybackSpanish, subject: site.subjects.buybackSpanish }
+    : { message: site.messages.buyback, subject: site.subjects.buyback }
+}
+
+const PAYMENT_ES: Record<string, string> = { Cash: 'Efectivo' }
+export function paymentLabel(p: string, lang: Lang = 'en') {
+  return lang === 'es' ? (PAYMENT_ES[p] ?? p) : p
+}
+
+export function bio(lang: Lang = 'en') {
+  const b = site.bio
+  return lang === 'es' ? b.es : { headline: b.headline, intro: b.intro, tagline: b.tagline, closing: b.closing }
 }
 
 export const visibleServices = site.services.filter((s) => s.visible)
@@ -77,3 +117,4 @@ export function activePromo(): Promo | null {
 }
 
 export const areaText = site.serviceAreaText
+export const areaTextFor = (lang: Lang) => (lang === 'es' ? site.serviceAreaTextEs : site.serviceAreaText)

@@ -1,13 +1,15 @@
 import { createContext, useContext, useRef, useState, type ReactNode } from 'react'
 import { site } from '../site.config'
-import { mailtoHref } from '../lib/sms'
+import { bookDraft, mailtoHref } from '../lib/sms'
+import { useLang } from '../lib/i18n'
 import { IconMail } from './icons'
 import { CopyButton } from './CopyButton'
 
 type Variant = 'primary' | 'secondary' | 'ghost'
 
 type Props = {
-  message: string
+  /** Email body. Leave out to use the main booking draft in the current language. */
+  message?: string
   /** Email subject line */
   subject?: string
   children?: ReactNode
@@ -24,14 +26,19 @@ type Props = {
  * If no email is configured, it opens a preview dialog instead.
  */
 export function TextButton({
-  message,
-  subject = site.subjects.default,
-  children = 'Email Us to Book',
+  message: messageProp,
+  subject: subjectProp,
+  children,
   variant = 'primary',
   lang,
   className = '',
   ariaLabel,
 }: Props) {
+  const { lang: siteLang, t } = useLang()
+  const draft = bookDraft(siteLang)
+  const message = messageProp ?? draft.message
+  const subject = subjectProp ?? (messageProp ? site.subjects.default : draft.subject)
+  children = children ?? t('Email Us to Book', 'Escríbenos para reservar')
   const href = mailtoHref(subject, message)
   const preview = usePreview()
   const cls = `btn btn-${variant} ${className}`

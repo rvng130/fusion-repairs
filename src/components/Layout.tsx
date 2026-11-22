@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { site } from '../site.config'
-import { activePromo, areaText, emailReady } from '../lib/sms'
+import { activePromo, areaTextFor, bio, emailReady, paymentLabel } from '../lib/sms'
+import { LangToggle, useLang } from '../lib/i18n'
 import { Link, useRouter } from '../lib/router'
 import { TextButton } from './TextButton'
 import { IconClose, IconMenu, Mark } from './icons'
 
 export const NAV = [
-  { to: '/', label: 'Home' },
-  { to: '/services', label: 'Services & Pricing' },
-  { to: '/how-it-works', label: 'How It Works' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact Us' },
+  { to: '/', label: 'Home', es: 'Inicio' },
+  { to: '/services', label: 'Services & Pricing', es: 'Servicios y precios' },
+  { to: '/how-it-works', label: 'How It Works', es: 'Cómo funciona' },
+  { to: '/about', label: 'About', es: 'Nosotros' },
+  { to: '/contact', label: 'Contact Us', es: 'Contacto' },
 ]
 
 function SetupStrip() {
@@ -43,6 +44,7 @@ function PromoBanner() {
 }
 
 function Header() {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const { loc } = useRouter()
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -86,19 +88,20 @@ function Header() {
   return (
     <header className="header">
       <div className="wrap header-inner">
-        <Link to="/" className="logo" aria-label={`${site.name} home`}>
+        <Link to="/" className="logo" aria-label={t(`${site.name} home`, `${site.name} inicio`)}>
           <Mark />
           <span>{site.name}</span>
         </Link>
         <nav className="nav-desktop" aria-label="Main">
           {NAV.slice(1).map((n) => (
             <Link key={n.to} to={n.to}>
-              {n.label}
+              {t(n.label, n.es)}
             </Link>
           ))}
         </nav>
+        {site.spanish && <LangToggle />}
         <div className="header-cta">
-          <TextButton message={site.messages.default} />
+          <TextButton />
         </div>
         <button
           ref={toggleRef}
@@ -109,7 +112,7 @@ function Header() {
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <IconClose /> : <IconMenu />}
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+          <span className="sr-only">{open ? t('Close menu', 'Cerrar menú') : t('Open menu', 'Abrir menú')}</span>
         </button>
       </div>
       <div id="mobile-menu" className="mobile-menu" data-open={open} inert={!open} aria-hidden={!open}>
@@ -118,22 +121,11 @@ function Header() {
             <nav aria-label="Mobile">
               {NAV.map((n) => (
                 <Link key={n.to} to={n.to}>
-                  {n.label}
+                  {t(n.label, n.es)}
                 </Link>
               ))}
             </nav>
-            <TextButton message={site.messages.default} className="btn-block" />
-            {site.spanish && (
-              <TextButton
-                message={site.messages.spanish}
-                subject={site.subjects.spanish}
-                variant="secondary"
-                lang="es"
-                className="btn-block"
-              >
-                Enviar correo · Se habla español
-              </TextButton>
-            )}
+            <TextButton className="btn-block" />
           </div>
         </div>
       </div>
@@ -144,17 +136,13 @@ function Header() {
 function MobileBar() {
   return (
     <div className="mobile-bar">
-      <TextButton message={site.messages.default} className="btn-block" />
-      {site.spanish && (
-        <TextButton message={site.messages.spanish} subject={site.subjects.spanish} variant="secondary" lang="es" ariaLabel="Enviar correo en español">
-          ES
-        </TextButton>
-      )}
+      <TextButton className="btn-block" />
     </div>
   )
 }
 
 function Footer() {
+  const { lang, t } = useLang()
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
@@ -164,15 +152,18 @@ function Footer() {
             <span>{site.name}</span>
           </Link>
           <p className="muted">
-            {site.bio.headline}
+            {bio(lang).headline}
             <br />
-            Serving {areaText}, including Norwalk &amp; Stamford.
+            {t(
+              `Serving ${areaTextFor('en')}, including Norwalk & Stamford.`,
+              `Atendemos ${areaTextFor('es')}, incluidos Norwalk y Stamford.`,
+            )}
             <br />
-            Local pickup and drop-off by appointment.
+            {t('Local pickup and drop-off by appointment.', 'Recogida y entrega local con cita previa.')}
             {site.spanish && (
               <>
                 <br />
-                <span lang="es">Se habla español.</span>
+                {lang === 'es' ? 'Hablamos español e inglés.' : <span lang="es">Se habla español.</span>}
               </>
             )}
           </p>
@@ -180,33 +171,34 @@ function Footer() {
         <nav aria-label="Footer">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to}>
-              {n.label}
+              {t(n.label, n.es)}
             </Link>
           ))}
         </nav>
         <div>
-          <p className="label">Email</p>
+          <p className="label">{t('Email', 'Correo')}</p>
           <p>
             <a href={`mailto:${site.email}`} className="footer-email">
               {site.email}
             </a>
           </p>
-          <p className="label">We accept</p>
-          <p>{site.payments.join(' · ')}</p>
-          <TextButton message={site.messages.default} variant="secondary" />
+          <p className="label">{t('We accept', 'Aceptamos')}</p>
+          <p>{site.payments.map((p) => paymentLabel(p, lang)).join(' · ')}</p>
+          <TextButton variant="secondary" />
         </div>
       </div>
       <div className="wrap footer-base">
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>
-        <span>{site.bio.tagline.join(' ')}</span>
+        <span>{bio(lang).tagline.join(' ')}</span>
       </div>
     </footer>
   )
 }
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { t } = useLang()
   return (
     <>
       <a
@@ -217,7 +209,7 @@ export function Layout({ children }: { children: ReactNode }) {
           document.getElementById('main')?.focus()
         }}
       >
-        Skip to content
+        {t('Skip to content', 'Saltar al contenido')}
       </a>
       <SetupStrip />
       <PromoBanner />
