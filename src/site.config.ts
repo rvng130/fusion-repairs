@@ -18,8 +18,12 @@ export type Service = {
   description: string
   /** Optional short list of what's included, shown under the description */
   includes?: string[]
+  /** Price for each line in `includes`, same order, e.g. '$40 + parts' */
+  itemPrices?: string[]
+  /** true = show "From $X" instead of "$X" */
+  priceFrom?: boolean
   /** Spanish version (shown when the site is switched to Español). Anything left out falls back to English. */
-  es?: { name?: string; description?: string; includes?: string[]; priceNote?: string; message?: string }
+  es?: { name?: string; description?: string; includes?: string[]; itemPrices?: string[]; priceNote?: string; message?: string }
   /** Number in dollars, or null to show "Request a quote" */
   price: number | null
   /** Optional small note shown next to the price, e.g. "local house call" */
@@ -183,23 +187,32 @@ export const site = {
       name: 'Computer repair & troubleshooting',
       description: "PC or laptop acting up? Tell us what's going on and we'll find the cause and fix it.",
       includes: [
-        'Hardware diagnostics',
+        'Diagnostic (credited toward the repair if you go ahead)',
         "Won't turn on / won't boot",
         'Virus & malware removal',
-        'Windows installation & software support',
+        'Windows install or reinstall',
+        'Laptop or PC repaste & cleaning',
+        'Antivirus install',
+        'New laptop setup',
       ],
-      price: null,
+      itemPrices: ['$30', 'from $60 + parts', '$70', '$60', '$50', '$30', '$50'],
+      price: 30,
+      priceFrom: true,
       message:
         "Hi Fusion Repairs, I need help with my [PC/laptop model]. The issue is [short description]. I'm in [town].",
       es: {
         name: 'Reparación y diagnóstico de computadoras',
         description: '¿Tu computadora o laptop está fallando? Cuéntanos qué pasa y encontramos la causa para repararla.',
         includes: [
-          'Diagnóstico de hardware',
+          'Diagnóstico (se descuenta de la reparación si decides hacerla)',
           'No enciende / no arranca',
           'Eliminación de virus y malware',
-          'Instalación de Windows y soporte de software',
+          'Instalación o reinstalación de Windows',
+          'Cambio de pasta térmica y limpieza de laptop o PC',
+          'Instalación de antivirus',
+          'Configuración de laptop nueva',
         ],
+        itemPrices: ['$30', 'desde $60 + piezas', '$70', '$60', '$50', '$30', '$50'],
         message:
           'Hola Fusion Repairs, necesito ayuda con mi [modelo de PC/laptop]. El problema es [descripción breve]. Estoy en [ciudad].',
       },
@@ -210,15 +223,18 @@ export const site = {
       name: 'Remote Quick Assist computer help',
       description:
         "Quick fixes without leaving home. We connect to your Windows PC with Microsoft's built-in Quick Assist and fix it while you watch. You start the session, and we'll never call you first asking to connect.",
-      includes: ['Software, settings & slow-computer fixes', 'Setup help & how-to questions'],
-      price: null,
+      includes: ['Quick fix, up to 30 minutes', 'Longer session, up to 1 hour'],
+      itemPrices: ['$30', '$50'],
+      price: 30,
+      priceFrom: true,
       message:
         "Hi Fusion Repairs, I'd like remote help with my Windows [PC/laptop]. The issue is [short description]. Good times to connect: [days/times].",
       es: {
         name: 'Ayuda remota con Quick Assist',
         description:
           'Arreglos rápidos sin salir de casa. Nos conectamos a tu PC con Windows usando Quick Assist, la herramienta integrada de Microsoft, y la reparamos mientras miras. Tú inicias la sesión; nunca te llamaremos primero para pedirte que nos conectes.',
-        includes: ['Software, configuración y computadoras lentas', 'Ayuda con configuración y preguntas'],
+        includes: ['Arreglo rápido, hasta 30 minutos', 'Sesión más larga, hasta 1 hora'],
+        itemPrices: ['$30', '$50'],
         message:
           'Hola Fusion Repairs, me gustaría ayuda remota con mi [PC/laptop] con Windows. El problema es [descripción breve]. Buenos horarios para conectarnos: [días/horas].',
       },
@@ -228,14 +244,29 @@ export const site = {
       id: 'upgrades-builds',
       name: 'Upgrades & custom PC builds',
       description: 'Speed up what you have or get a new build. Tell us your budget and what you want to run.',
-      includes: ['RAM, SSD & GPU upgrades', 'Part picking for your budget', 'Custom PC builds'],
-      price: null,
+      includes: [
+        'RAM, SSD or GPU install',
+        'SSD upgrade with your data copied over',
+        'Motherboard swap',
+        'Part picking for your budget (free if we build it)',
+        'Custom PC build',
+      ],
+      itemPrices: ['$40 + parts', '$80 + parts', '$100 + parts', '$20', '$150 + parts'],
+      price: 40,
+      priceFrom: true,
       message:
         "Hi Fusion Repairs, I'm interested in [an upgrade/a custom PC build]. Budget: [budget]. I'll mainly use it for [gaming/work/streaming]. I'm in [town].",
       es: {
         name: 'Mejoras y computadoras personalizadas',
         description: 'Mejora la que tienes o arma una nueva. Dinos tu presupuesto y para qué la vas a usar.',
-        includes: ['Mejoras de RAM, SSD y tarjeta gráfica', 'Selección de piezas según tu presupuesto', 'Armado de PC personalizada'],
+        includes: [
+          'Instalación de RAM, SSD o tarjeta gráfica',
+          'Cambio a SSD pasando tu información',
+          'Cambio de tarjeta madre',
+          'Selección de piezas según tu presupuesto (gratis si la armamos)',
+          'Armado de PC personalizada',
+        ],
+        itemPrices: ['$40 + piezas', '$80 + piezas', '$100 + piezas', '$20', '$150 + piezas'],
         message:
           'Hola Fusion Repairs, me interesa [una mejora/una PC personalizada]. Presupuesto: [presupuesto]. La usaré principalmente para [juegos/trabajo/streaming]. Estoy en [ciudad].',
       },
@@ -243,18 +274,21 @@ export const site = {
     },
     {
       id: 'phone-help',
-      name: 'Phone help',
-      description: 'New phone or one acting weird, we can help.',
-      includes: ['Data transfer to a new phone (photos, contacts, messages)', 'Phone troubleshooting'],
-      price: null,
+      name: 'Phone & data help',
+      description: 'New phone, a phone acting weird, or files to back up, we can help.',
+      includes: ['Data transfer to a new phone, computer, or hard drive (photos, contacts, messages, files)', 'Phone troubleshooting'],
+      itemPrices: ['from $60', '$40'],
+      price: 40,
+      priceFrom: true,
       message:
-        "Hi Fusion Repairs, I'd like help with my [phone model]. I need [data transfer/troubleshooting]: [short description]. I'm in [town].",
+        "Hi Fusion Repairs, I'd like help with my [phone/computer/hard drive]. I need [data transfer/troubleshooting]: [short description]. I'm in [town].",
       es: {
-        name: 'Ayuda con teléfonos',
-        description: '¿Teléfono nuevo o uno que está fallando? Te ayudamos.',
-        includes: ['Transferencia de datos a un teléfono nuevo (fotos, contactos, mensajes)', 'Diagnóstico de problemas del teléfono'],
+        name: 'Ayuda con teléfonos y datos',
+        description: '¿Teléfono nuevo, uno que está fallando o archivos que respaldar? Te ayudamos.',
+        includes: ['Transferencia de datos a un teléfono nuevo, computadora o disco duro (fotos, contactos, mensajes, archivos)', 'Diagnóstico de problemas del teléfono'],
+        itemPrices: ['desde $60', '$40'],
         message:
-          'Hola Fusion Repairs, me gustaría ayuda con mi [modelo de teléfono]. Necesito [transferencia de datos/diagnóstico]: [descripción breve]. Estoy en [ciudad].',
+          'Hola Fusion Repairs, me gustaría ayuda con mi [teléfono/computadora/disco duro]. Necesito [transferencia de datos/diagnóstico]: [descripción breve]. Estoy en [ciudad].',
       },
       visible: true,
     },
@@ -289,7 +323,8 @@ export const site = {
       id: 'ps5-hdmi',
       name: 'PS5 HDMI port repair',
       description: "No picture? A damaged HDMI port is a common cause. Email us and we'll take a look.",
-      price: null,
+      price: 120,
+      priceNote: 'plus parts',
       message:
         "Hi Fusion Repairs, I think my PS5 HDMI port needs repair. Model: [disc/digital/slim]. What's happening: [short description]. I'm in [town].",
       visible: false,

@@ -872,17 +872,29 @@ h1:focus,
 .includes {
   list-style: none;
   padding: 0;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 8px;
+  flex-direction: column;
+  max-width: 560px;
 }
 .includes li {
-  font-size: 0.85rem;
-  padding: 3px 10px;
-  border: 1px solid var(--line-strong);
-  background: var(--paper);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 0.92rem;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line-strong);
   color: var(--text);
+}
+.includes li:first-child {
+  border-top: 1px solid var(--line-strong);
+}
+.includes .item-price {
+  flex: none;
+  font-weight: 600;
+  color: var(--accent, #3d6b55);
+  white-space: nowrap;
 }
 .service-body .muted {
   margin-top: 4px;

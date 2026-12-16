@@ -35,8 +35,11 @@ export function Services() {
                     <p className="muted">{x.description}</p>
                     {x.includes && x.includes.length > 0 && (
                       <ul className="includes">
-                        {x.includes.map((item) => (
-                          <li key={item}>{item}</li>
+                        {x.includes.map((item, j) => (
+                          <li key={item}>
+                            <span>{item}</span>
+                            {x.itemPrices?.[j] && <span className="item-price">{x.itemPrices[j]}</span>}
+                          </li>
                         ))}
                       </ul>
                     )}

@@ -49,6 +49,7 @@ export function svc(s: Service, lang: Lang = 'en') {
     name: es?.name ?? s.name,
     description: es?.description ?? s.description,
     includes: es?.includes ?? s.includes,
+    itemPrices: es?.itemPrices ?? s.itemPrices,
     priceNote: es?.priceNote ?? s.priceNote,
   }
 }
@@ -59,8 +60,9 @@ export function serviceSubject(s: Service, lang: Lang = 'en'): string {
   return s.price === null ? `Quote request: ${name}` : `Booking: ${name}`
 }
 
-export function formatPrice(s: Pick<Service, 'price'>, lang: Lang = 'en'): string {
+export function formatPrice(s: Pick<Service, 'price' | 'priceFrom'>, lang: Lang = 'en'): string {
   if (s.price === null) return lang === 'es' ? 'Pide una cotización' : 'Request a quote'
+  if (s.priceFrom) return lang === 'es' ? `Desde $${s.price}` : `From $${s.price}`
   return `$${s.price}`
 }
 
