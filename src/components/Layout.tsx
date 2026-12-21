@@ -189,7 +189,7 @@ function Footer() {
       </div>
       <div className="wrap footer-base">
         <span>
-          © {new Date().getFullYear()} {site.name}
+          © {site.name}
         </span>
         <span>{bio(lang).tagline.join(' ')}</span>
       </div>
