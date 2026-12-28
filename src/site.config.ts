@@ -176,7 +176,7 @@ export const site = {
       'Hola Fusion Repairs, tengo un [dispositivo/modelo] que me gustaría vender. Estado: [estado]. Adjunto algunas fotos.',
   },
 
-  payments: ['Cash', 'Venmo', 'Zelle'],
+  payments: ['Cash', 'Venmo', 'Zelle', 'PayPal'],
 
   /** id of the service featured on the home page */
   featuredServiceId: 'console-cleaning',
