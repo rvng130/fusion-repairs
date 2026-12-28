@@ -42,15 +42,20 @@ export function Home() {
             </p>
             <h1>{b.headline}</h1>
             <p className="lede">{b.intro}</p>
+            <div className="hero-photo-mobile">
+              <PhotoSlot photo={site.photos.hero} placeholder="Hero photo: a PC open on your bench" ratio="4 / 3" priority />
+            </div>
             <div className="cta-row">
-              <TextButton className="btn-lg" />
+              <TextButton className="btn-lg hero-book" />
               <Link to="/services" className="text-link">
                 {t('See Services & Pricing', 'Ver servicios y precios')} <IconArrow size={18} />
               </Link>
             </div>
             <BookingNotes />
           </div>
-          <PhotoSlot photo={site.photos.hero} placeholder="Hero photo: a PC open on your bench" ratio="4 / 5" priority />
+          <div className="hero-photo-side">
+            <PhotoSlot photo={site.photos.hero} placeholder="Hero photo: a PC open on your bench" ratio="4 / 5" priority />
+          </div>
         </div>
       </section>
 

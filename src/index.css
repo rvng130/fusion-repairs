@@ -425,6 +425,9 @@ h1:focus,
 }
 
 /* ---------- Hero ---------- */
+.hero-photo-mobile {
+  display: none;
+}
 .hero {
   padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 80px);
 }
@@ -1167,6 +1170,15 @@ body.no-scroll .mobile-bar {
   }
 }
 @media (max-width: 640px) {
+  /* The fixed bottom bar already has "Email Us to Book", so the hero shows the photo instead */
+  .hero-book,
+  .hero-photo-side {
+    display: none !important;
+  }
+  .hero-photo-mobile {
+    display: block;
+    margin: 22px 0 22px;
+  }
   body {
     font-size: 16px;
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
