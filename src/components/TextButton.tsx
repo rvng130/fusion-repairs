@@ -5,7 +5,7 @@ import { useLang } from '../lib/i18n'
 import { IconMail } from './icons'
 import { CopyButton } from './CopyButton'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'link'
 
 type Props = {
   /** Email body. Leave out to use the main booking draft in the current language. */
@@ -41,10 +41,10 @@ export function TextButton({
   children = children ?? t('Email Us to Book', 'Escríbenos para reservar')
   const href = mailtoHref(subject, message)
   const preview = usePreview()
-  const cls = `btn btn-${variant} ${className}`
+  const cls = variant === 'link' ? `text-link ${className}` : `btn btn-${variant} ${className}`
   const content = (
     <>
-      <IconMail size={18} />
+      <IconMail size={variant === 'link' ? 16 : 18} />
       <span>{children}</span>
     </>
   )

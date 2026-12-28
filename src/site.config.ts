@@ -296,12 +296,16 @@ export const site = {
       id: 'console-cleaning',
       name: 'PS5 & Xbox cleaning',
       description: 'Dust buildup makes consoles run hot and loud. We open it up and clean it out.',
+      includes: ['PS5 or Xbox, opened up and fully cleaned'],
+      itemPrices: ['$50'],
       price: 50,
       message:
         "Hi Fusion Repairs, I'd like to book a ${price} console cleaning for my [PS5/Xbox model]. I'm in [town].",
       es: {
         name: 'Limpieza de PS5 y Xbox',
         description: 'El polvo hace que las consolas se calienten y hagan ruido. La abrimos y la limpiamos por dentro.',
+        includes: ['PS5 o Xbox, abierta y limpiada por completo'],
+        itemPrices: ['$50'],
         message:
           'Hola Fusion Repairs, me gustaría reservar una limpieza de consola de ${price} para mi [modelo de PS5/Xbox]. Estoy en [ciudad].',
       },

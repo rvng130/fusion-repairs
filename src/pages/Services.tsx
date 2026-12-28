@@ -1,5 +1,5 @@
 import { site } from '../site.config'
-import { bio, formatPrice, paymentLabel, serviceMessage, serviceSubject, svc, visibleServices } from '../lib/sms'
+import { bio, paymentLabel, serviceMessage, serviceSubject, svc, visibleServices } from '../lib/sms'
 import { useLang } from '../lib/i18n'
 import { TextButton } from '../components/TextButton'
 import { BookingNotes, PageHero, usePageTitle } from './shared'
@@ -43,21 +43,16 @@ export function Services() {
                         ))}
                       </ul>
                     )}
+                    <TextButton
+                      variant="link"
+                      className="book-link"
+                      message={serviceMessage(s, lang)}
+                      subject={serviceSubject(s, lang)}
+                      ariaLabel={t(`Email us about ${x.name}`, `Escríbenos sobre: ${x.name}`)}
+                    >
+                      {s.price === null ? t('Ask for a quote', 'Pide una cotización') : t('Book this', 'Reservar esto')}
+                    </TextButton>
                   </div>
-                  <p className={s.price === null ? 'quote' : 'price big'}>
-                    {formatPrice(s, lang)}
-                    {x.priceNote && <small> · {x.priceNote}</small>}
-                  </p>
-                  <TextButton
-                    message={serviceMessage(s, lang)}
-                    subject={serviceSubject(s, lang)}
-                    variant={s.price === null ? 'secondary' : 'primary'}
-                    ariaLabel={t(`Email us about ${x.name}`, `Escríbenos sobre: ${x.name}`)}
-                  >
-                    {s.price === null
-                      ? t('Email for a quote', 'Pide una cotización')
-                      : t('Email to book', 'Reserva por correo')}
-                  </TextButton>
                 </li>
               )
             })}
