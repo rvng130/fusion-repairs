@@ -1,5 +1,5 @@
 import { site } from '../site.config'
-import { bio, paymentLabel, serviceMessage, serviceSubject, svc, visibleServices } from '../lib/sms'
+import { bio, serviceMessage, serviceSubject, svc, visibleServices } from '../lib/sms'
 import { useLang } from '../lib/i18n'
 import { TextButton } from '../components/TextButton'
 import { BookingNotes, PageHero, usePageTitle } from './shared'
@@ -60,18 +60,6 @@ export function Services() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="pay-title">
-        <div className="wrap">
-          <div className="pay">
-            <h2 id="pay-title">{t('We accept', 'Aceptamos')}</h2>
-            <ul className="chips" aria-label={t('Accepted payment methods', 'Formas de pago aceptadas')}>
-              {site.payments.map((p) => (
-                <li key={p}>{paymentLabel(p, lang)}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
     </>
   )
 }
