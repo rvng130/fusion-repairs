@@ -1276,8 +1276,48 @@ body.no-scroll .mobile-bar {
   .contact-main .row {
     width: 100%;
   }
+  /* Compact footer on phones */
+  .footer {
+    padding: 32px 0 20px;
+    font-size: 0.85rem;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .footer-grid > div {
+    gap: 6px;
+  }
+  .footer .logo {
+    font-size: 1.15rem;
+    gap: 8px;
+  }
+  .footer .logo svg {
+    width: 30px;
+    height: auto;
+  }
+  .footer .muted {
+    line-height: 1.5;
+  }
+  .footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+  .footer nav a {
+    padding: 4px 0;
+  }
+  .footer .label {
+    font-size: 0.7rem;
+    margin: 6px 0 0;
+  }
+  .footer .btn {
+    display: none;
+  }
+  .footer-base {
+    margin-top: 24px;
+    padding-top: 14px;
+    font-size: 0.78rem;
   }
 }
 
