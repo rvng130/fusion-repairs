@@ -1276,48 +1276,61 @@ body.no-scroll .mobile-bar {
   .contact-main .row {
     width: 100%;
   }
+  /* Centered notes wrap on phones; drop the bullets so they don't hang off to the side */
+  .notes.center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .notes.center li::before {
+    display: none;
+  }
   /* Compact footer on phones */
   .footer {
-    padding: 32px 0 20px;
-    font-size: 0.85rem;
+    padding: 22px 0 14px;
+    font-size: 0.8rem;
   }
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 10px;
   }
   .footer-grid > div {
-    gap: 6px;
+    gap: 2px;
   }
   .footer .logo {
-    font-size: 1.15rem;
-    gap: 8px;
+    font-size: 1.05rem;
+    gap: 7px;
+    min-height: 0;
   }
   .footer .logo svg {
-    width: 30px;
+    width: 26px;
     height: auto;
   }
-  .footer .muted {
-    line-height: 1.5;
+  .footer .footer-extra,
+  .footer .label,
+  .footer .btn {
+    display: none;
+  }
+  .footer p {
+    margin: 0;
+    line-height: 1.45;
   }
   .footer nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 18px;
+    gap: 0 14px;
   }
   .footer nav a {
-    padding: 4px 0;
+    padding: 2px 0;
+    min-height: 0;
   }
-  .footer .label {
-    font-size: 0.7rem;
-    margin: 6px 0 0;
-  }
-  .footer .btn {
-    display: none;
+  .footer-email {
+    font-size: 0.8rem;
   }
   .footer-base {
-    margin-top: 24px;
-    padding-top: 14px;
-    font-size: 0.78rem;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 0.72rem;
   }
 }
 

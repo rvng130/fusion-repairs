@@ -151,21 +151,25 @@ function Footer() {
             <Mark />
             <span>{site.name}</span>
           </Link>
-          <p className="muted">
-            {bio(lang).headline}
-            <br />
+          <p className="muted footer-blurb">
+            <span className="footer-extra">
+              {bio(lang).headline}
+              <br />
+            </span>
             {t(
               `Serving ${areaTextFor('en')}, including Norwalk & Stamford.`,
               `Atendemos ${areaTextFor('es')}, incluidos Norwalk y Stamford.`,
             )}
-            <br />
-            {t('Local pickup and drop-off by appointment.', 'Recogida y entrega local con cita previa.')}
-            {site.spanish && (
-              <>
-                <br />
-                {lang === 'es' ? 'Hablamos español e inglés.' : <span lang="es">Se habla español.</span>}
-              </>
-            )}
+            <span className="footer-extra">
+              <br />
+              {t('Local pickup and drop-off by appointment.', 'Recogida y entrega local con cita previa.')}
+              {site.spanish && (
+                <>
+                  <br />
+                  {lang === 'es' ? 'Hablamos español e inglés.' : <span lang="es">Se habla español.</span>}
+                </>
+              )}
+            </span>
           </p>
         </div>
         <nav aria-label="Footer">
@@ -191,7 +195,7 @@ function Footer() {
         <span>
           © {site.name}
         </span>
-        <span>{bio(lang).tagline.join(' ')}</span>
+        <span className="footer-extra">{bio(lang).tagline.join(' ')}</span>
       </div>
     </footer>
   )
